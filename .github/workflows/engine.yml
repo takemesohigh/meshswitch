@@ -24,26 +24,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # GitHub's ubuntu runners ship with the Android NDK preinstalled
+      # GitHub's ubuntu runners ship the Android NDK preinstalled
       - name: Point gomobile at the preinstalled NDK
         run: echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
 
       - name: Install gomobile
-        run: |
-          go install golang.org/x/mobile/cmd/gomobile@latest
-          go install golang.org/x/mobile/cmd/gobind@latest
-          gomobile init
+        run: make -C engine init
 
       - name: Bind engine.aar (arm + arm64, API 23)
-        working-directory: engine
-        run: |
-          mkdir -p ../app/libs
-          gomobile bind -v \
-            -target=android/arm,android/arm64 \
-            -androidapi=23 \
-            -ldflags="-s -w" \
-            -o ../app/libs/engine.aar \
-            .
+        run: make -C engine build
 
       - uses: actions/upload-artifact@v4
         with:
