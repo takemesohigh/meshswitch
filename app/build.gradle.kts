@@ -39,6 +39,7 @@ kotlin {
 }
 
 dependencies {
+	implementation(files("libs/engine.aar"))
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.ui:ui:1.11.2")
     implementation("androidx.compose.foundation:foundation:1.11.2")

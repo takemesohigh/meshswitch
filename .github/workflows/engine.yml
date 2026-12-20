@@ -1,11 +1,6 @@
 name: Build Go Engine AAR
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'engine/**'
-      - '.github/workflows/engine.yml'
   workflow_dispatch:
 
 jobs:
