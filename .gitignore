@@ -8,7 +8,6 @@ local.properties
 .cxx/
 
 # gomobile outputs (CI will regenerate these)
-app/libs/engine.aar
 app/libs/engine-sources.jar
 
 # OS junk

@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -119,6 +120,8 @@ fun MainScreen(
                 )
             }
 
+            item { EngineBridgeTest() }
+
             items(profiles) { profile ->
                 ProfileCard(
                     profile = profile,
@@ -160,5 +163,16 @@ fun ProfileCard(
                 Text("Open app")
             }
         }
+    }
+}
+
+@Composable
+fun EngineBridgeTest() {
+    val context = LocalContext.current
+    Button(onClick = {
+        val version = engine.Engine.version()
+        Toast.makeText(context, version, Toast.LENGTH_SHORT).show()
+    }) {
+        Text("Ping Go engine")
     }
 }
